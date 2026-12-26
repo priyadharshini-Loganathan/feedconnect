@@ -26,11 +26,10 @@ cd feedconnect
 ### 2. Start the backend (PowerShell)
 ```powershell
 cd backend
-$env:DB_PASSWORD='your_mysql_password'
-$env:JWT_SECRET='your_long_random_secret'
+$env:DB_PASSWORD='your_mysql_password'$env:JWT_SECRET='your_long_random_secret'
 .\mvnw.cmd spring-boot:run
 ```
-The API runs at `http://localhost:8080`. The default MySQL username is `root`.
+The API runs at [http://localhost:8080](http://localhost:8080). The default MySQL username is `root`.
 
 ### 3. Start the frontend (second terminal, from the project folder)
 ```bash
@@ -38,4 +37,4 @@ cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
