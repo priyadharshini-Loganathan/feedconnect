@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (email, password) => {
-    clearSession(); // don't send an old token with the login request
+    clearSession();
     const response = await api.post('/auth/login', {
       email: email.trim(),
       password,

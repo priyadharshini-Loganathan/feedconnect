@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/api';
 import DonationMap from '../components/DonationMap';
+import FoodGallery from '../components/FoodGallery';
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -193,6 +194,8 @@ export default function Dashboard() {
           )}
         </section>
       </div>
+
+      <FoodGallery />
     </div>
   );
 }
