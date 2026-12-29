@@ -13,6 +13,7 @@ export default function Register() {
     address: '',
   });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
 
@@ -22,12 +23,16 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
+    setLoading(true);
     try {
       await register(formData);
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Try a different email.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -38,20 +43,29 @@ export default function Register() {
         <p style={styles.subtitle}>Create your account</p>
         {error && <div style={styles.error}>{error}</div>}
         <form onSubmit={handleSubmit} style={styles.form}>
-          <input name="name" placeholder="Full Name" value={formData.name} onChange={handleChange} required style={styles.input} />
-          <input name="email" type="email" placeholder="Email address" value={formData.email} onChange={handleChange} required style={styles.input} />
-          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required style={styles.input} />
-          <input name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} required style={styles.input} />
-          <select name="role" value={formData.role} onChange={handleChange} style={styles.input}>
+          <input name="name" placeholder="Full Name" value={formData.name} onChange={handleChange} required disabled={loading} style={styles.input} />
+          <input name="email" type="email" placeholder="Email address" value={formData.email} onChange={handleChange} required disabled={loading} style={styles.input} />
+          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required disabled={loading} style={styles.input} />
+          <input name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} required disabled={loading} style={styles.input} />
+          <select name="role" value={formData.role} onChange={handleChange} disabled={loading} style={styles.input}>
             <option value="DONOR">Donor (Restaurant / Event / Individual)</option>
             <option value="NGO">NGO / Food Bank</option>
             <option value="VOLUNTEER">Volunteer</option>
           </select>
           {formData.role === 'NGO' && (
-            <input name="organizationName" placeholder="Organization Name" value={formData.organizationName} onChange={handleChange} required style={styles.input} />
+            <input name="organizationName" placeholder="Organization Name" value={formData.organizationName} onChange={handleChange} required disabled={loading} style={styles.input} />
           )}
-          <input name="address" placeholder="Address" value={formData.address} onChange={handleChange} required style={styles.input} />
-          <button type="submit" style={styles.button}>Create Account</button>
+          <input name="address" placeholder="Address" value={formData.address} onChange={handleChange} required disabled={loading} style={styles.input} />
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              ...styles.button,
+              ...(loading ? styles.buttonDisabled : {}),
+            }}
+          >
+            {loading ? 'Creating account... (please wait)' : 'Create Account'}
+          </button>
         </form>
         <p style={styles.footer}>
           Already have an account? <Link to="/login" style={styles.link}>Sign in</Link>
@@ -115,6 +129,10 @@ const styles = {
     cursor: 'pointer',
     fontWeight: 600,
     marginTop: '0.25rem',
+  },
+  buttonDisabled: {
+    opacity: 0.65,
+    cursor: 'not-allowed',
   },
   error: {
     background: '#fef2f2',
