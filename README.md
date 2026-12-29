@@ -2,6 +2,13 @@
 
 A full-stack web app for managing surplus food donations, connecting donors, NGOs, and volunteers.
 
+## Live Demo
+- **Frontend:** [https://feedconnect-mu.vercel.app](https://feedconnect-mu.vercel.app)
+- **Backend:** Hosted on Render (Free Tier)
+- **Database:** Aiven Cloud MySQL
+
+> **Note:** Because the backend runs on Render's free tier, it spins down after inactivity. The first login or registration request may take ~50 seconds to wake up the server. Subsequent requests will be fast.
+
 ## Features
 - Registration and login with JWT authentication
 - Role-based access for donors, NGOs, and volunteers
@@ -9,9 +16,9 @@ A full-stack web app for managing surplus food donations, connecting donors, NGO
 - Available donations shown as a list alongside an interactive map (Leaflet & OpenStreetMap)
 
 ## Tech Stack
-- **Frontend:** React, Vite
+- **Frontend:** React, Vite, Leaflet
 - **Backend:** Java 17, Spring Boot, Spring Security, Spring Data JPA
-- **Database:** MySQL
+- **Database:** MySQL (Aiven Cloud for production)
 
 ## Run Locally
 
@@ -21,20 +28,3 @@ A full-stack web app for managing surplus food donations, connecting donors, NGO
 ```bash
 git clone [https://github.com/priyadharshini-Loganathan/feedconnect.git](https://github.com/priyadharshini-Loganathan/feedconnect.git)
 cd feedconnect
-```
-
-### 2. Start the backend (PowerShell)
-```powershell
-cd backend
-$env:DB_PASSWORD='your_mysql_password'$env:JWT_SECRET='your_long_random_secret'
-.\mvnw.cmd spring-boot:run
-```
-The API runs at [http://localhost:8080](http://localhost:8080). The default MySQL username is `root`.
-
-### 3. Start the frontend (second terminal, from the project folder)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
