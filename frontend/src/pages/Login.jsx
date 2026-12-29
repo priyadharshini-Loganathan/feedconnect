@@ -35,6 +35,7 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     setLoading(true);
     try {
@@ -42,7 +43,7 @@ export default function Login() {
       navigate('/dashboard');
     } catch (err) {
       if (!err.response) {
-        setError('Cannot reach backend server. Make sure Spring Boot is running on port 8080.');
+        setError('Cannot reach the server. It may be waking up—please wait a moment and try again.');
       } else {
         setError(err.response?.data?.message || 'Invalid email or password');
       }
@@ -132,6 +133,7 @@ export default function Login() {
                 onFocus={() => setFocusedField('email')}
                 onBlur={() => setFocusedField('')}
                 autoComplete="off"
+                disabled={loading}
                 required
                 style={{
                   ...styles.input,
@@ -151,6 +153,7 @@ export default function Login() {
                   onFocus={() => setFocusedField('password')}
                   onBlur={() => setFocusedField('')}
                   autoComplete="new-password"
+                  disabled={loading}
                   required
                   style={{
                     ...styles.input,
@@ -163,6 +166,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  disabled={loading}
                   style={styles.eyeButton}
                 >
                   {showPassword ? (
@@ -205,9 +209,10 @@ export default function Login() {
               style={{
                 ...styles.button,
                 opacity: loading ? 0.75 : 1,
+                cursor: loading ? 'not-allowed' : 'pointer',
               }}
             >
-              {loading ? 'Signing in...' : 'Sign In →'}
+              {loading ? 'Signing in... (please wait)' : 'Sign In →'}
             </button>
           </form>
 
